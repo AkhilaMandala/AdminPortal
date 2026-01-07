@@ -86,15 +86,6 @@ function showData(data) {
                 editData(student.id);
             });
         }
-
-        // make the card clickable and navigate to user page with id
-        const card = document.querySelector(`.student-item[data-id='${student.id}']`);
-        if (card) {
-            card.style.cursor = 'pointer';
-            card.addEventListener('click', () => {
-                window.location.href = `user.html?id=${student.id}`;
-            });
-        }
     });
 
 } 
