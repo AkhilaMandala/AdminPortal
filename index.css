@@ -1,0 +1,129 @@
+/* ---------- RESET ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", system-ui, sans-serif;
+}
+
+/* ---------- BODY BACKGROUND (DARKER PATTERN) ---------- */
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    /* More visible admin-style pattern */
+    background:
+        /* top soft glow */
+        radial-gradient(circle at top, rgba(31, 162, 166, 0.18), transparent 45%),
+
+        /* bottom soft glow */
+        radial-gradient(circle at bottom, rgba(15, 118, 110, 0.16), transparent 45%),
+
+        /* hex/diagonal pattern (darkened) */
+        repeating-linear-gradient(
+            60deg,
+            rgba(15, 118, 110, 0.08),
+            rgba(15, 118, 110, 0.08) 1.5px,
+            transparent 1.5px,
+            transparent 22px
+        ),
+        repeating-linear-gradient(
+            120deg,
+            rgba(15, 118, 110, 0.08),
+            rgba(15, 118, 110, 0.08) 1.5px,
+            transparent 1.5px,
+            transparent 22px
+        ),
+
+        /* base admin gradient */
+        linear-gradient(135deg, #e6edf2, #f4f7fa);
+
+    color: #24323f;
+}
+
+/* ---------- HEADING ---------- */
+h2 {
+    margin-bottom: 28px;
+    font-size: 30px;
+    font-weight: 700;
+    letter-spacing: 1.4px;
+    color: #0f4c5c;
+    text-align: center;
+    animation: titleReveal 0.9s ease;
+}
+
+/* ---------- INPUT FIELDS ---------- */
+input {
+    width: 320px;
+    padding: 14px 16px;
+    margin: 10px 0;
+
+    border-radius: 12px;
+    border: 1px solid #cfdce3;
+    outline: none;
+
+    background: #ffffff;
+    color: #24323f;
+    font-size: 15px;
+
+    transition: border 0.25s ease, box-shadow 0.25s ease;
+}
+
+input::placeholder {
+    color: #8fa3ad;
+}
+
+input:focus {
+    border-color: #1fa2a6;
+    box-shadow: 0 0 0 3px rgba(31, 162, 166, 0.18);
+}
+
+/* ---------- LOGIN BUTTON ---------- */
+button {
+    margin-top: 20px;
+    padding: 14px 40px;
+
+    border-radius: 28px;
+    border: none;
+    cursor: pointer;
+
+    font-size: 15px;
+    font-weight: 600;
+    color: #ffffff;
+
+    background: linear-gradient(135deg, #1fa2a6, #0f766e);
+    box-shadow: 0 10px 25px rgba(15, 118, 110, 0.28);
+
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(15, 118, 110, 0.38);
+}
+
+button:active {
+    transform: scale(0.97);
+}
+
+/* ---------- ANIMATION ---------- */
+@keyframes titleReveal {
+    from {
+        opacity: 0;
+        letter-spacing: 5px;
+    }
+    to {
+        opacity: 1;
+        letter-spacing: 1.4px;
+    }
+}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 420px) {
+    input {
+        width: 90%;
+    }
+}
